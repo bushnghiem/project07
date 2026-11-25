@@ -7,6 +7,7 @@ public class BattleCam : MonoBehaviour
     private ActionContext currentActionContext;
 
     private Unit currentUnit;
+    private Unit inspectedUnit;
 
     [Header("Follow")]
     public Vector3 offset;
@@ -39,6 +40,8 @@ public class BattleCam : MonoBehaviour
 
         TurnEvent.OnUnitActionResolved += HandleUnitActionResolved;
 
+        UnitInspectionEvent.OnUnitInspected += HandleUnitInspected;
+
         CameraEvent.AttackFinished += HandleAttackFinished;
 
         CameraEvent.FollowAction += FollowAction;
@@ -55,6 +58,8 @@ public class BattleCam : MonoBehaviour
 
         TurnEvent.OnUnitActionResolved -= HandleUnitActionResolved;
 
+        UnitInspectionEvent.OnUnitInspected -= HandleUnitInspected;
+
         CameraEvent.AttackFinished -= HandleAttackFinished;
         CameraEvent.FollowAction -= FollowAction;
     }
@@ -62,10 +67,12 @@ public class BattleCam : MonoBehaviour
     void HandleUnitTurnStart(Unit unit)
     {
         currentUnit = unit;
+        inspectedUnit = unit;
 
         target = unit;
 
         UnlockCameraControls();
+        RecenterImmediately();
     }
 
     void HandleDeath(Entity entity)
@@ -168,7 +175,9 @@ public class BattleCam : MonoBehaviour
 
     private void HandleAttackFinished()
     {
-        target = currentUnit;
+        target = inspectedUnit != null
+            ? inspectedUnit
+            : currentUnit;
 
         UnlockCameraControls();
 
@@ -200,7 +209,9 @@ public class BattleCam : MonoBehaviour
 
     private void HandleActionFinished()
     {
-        target = currentUnit;
+        target = inspectedUnit != null
+            ? inspectedUnit
+            : currentUnit;
 
         if (currentActionContext != null)
         {
@@ -212,6 +223,20 @@ public class BattleCam : MonoBehaviour
 
         UnlockCameraControls();
 
+        RecenterImmediately();
+    }
+
+    private void HandleUnitInspected(Unit unit)
+    {
+        inspectedUnit = unit;
+
+        // Don't interrupt an action camera sequence.
+        if (!controlsEnabled)
+            return;
+
+        target = inspectedUnit;
+
+        // Remove any previous manual camera offset.
         RecenterImmediately();
     }
 }

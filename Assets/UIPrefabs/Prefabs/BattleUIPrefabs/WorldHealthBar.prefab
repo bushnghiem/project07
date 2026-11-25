@@ -126,7 +126,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HealthBarUI
   healthFill: {fileID: 7857723897459254697}
   shieldText: {fileID: 6447849122035142727}
-  offset: {x: 0, y: 2, z: 0}
+  offset: {x: 0, y: 2, z: -5}
   followSpeed: 10
 --- !u!1 &3340306696203212966
 GameObject:

@@ -29,6 +29,8 @@ public class CurrentUnitPanel : MonoBehaviour
         TurnEvent.OnUnitTurnStart += HandleTurnStart;
         TurnEvent.OnUnitActionResolved += HandleActionResolved;
 
+        UnitInspectionEvent.OnUnitInspected += HandleUnitInspected;
+
         EventBus.Subscribe(HandleUnitEvent);
     }
 
@@ -36,6 +38,8 @@ public class CurrentUnitPanel : MonoBehaviour
     {
         TurnEvent.OnUnitTurnStart -= HandleTurnStart;
         TurnEvent.OnUnitActionResolved -= HandleActionResolved;
+
+        UnitInspectionEvent.OnUnitInspected -= HandleUnitInspected;
 
         EventBus.Unsubscribe(HandleUnitEvent);
 
@@ -194,6 +198,17 @@ public class CurrentUnitPanel : MonoBehaviour
             case UnitEventType.APClearPreview:
                 apIconDisplay?.ClearAPPreview();
                 break;
+        }
+    }
+
+    private void HandleUnitInspected(Unit unit)
+    {
+        if (unit is not UnitBase ub)
+            return;
+
+        if (ub != currentUnit)
+        {
+            SetUnit(ub);
         }
     }
 }

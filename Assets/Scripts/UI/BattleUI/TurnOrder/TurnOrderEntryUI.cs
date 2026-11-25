@@ -6,6 +6,8 @@ public class TurnOrderEntryUI : MonoBehaviour
     [SerializeField] private Image portraitImage;
     [SerializeField] private GameObject currentTurnHighlight;
 
+    private UnitInspectionController unitInspectionController;
+
     private Unit unit;
 
     public void Setup(Unit unit, bool isCurrentTurn)
@@ -14,6 +16,7 @@ public class TurnOrderEntryUI : MonoBehaviour
         UnitBase unitBase = unit as UnitBase;
         SetCurrent(isCurrentTurn);
         portraitImage.sprite = unitBase.Template.VisualData.shipIcon;
+        unitInspectionController = FindFirstObjectByType<UnitInspectionController>();
     }
 
     public void SetCurrent(bool value)
@@ -24,5 +27,10 @@ public class TurnOrderEntryUI : MonoBehaviour
     public Unit GetUnit()
     {
         return unit;
+    }
+
+    public void IconPress()
+    {
+        unitInspectionController.InspectUnit(unit);
     }
 }

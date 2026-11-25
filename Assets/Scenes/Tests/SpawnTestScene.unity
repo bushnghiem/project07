@@ -1117,7 +1117,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1401740533}
   m_HandleRect: {fileID: 1401740532}
   m_Direction: 2
-  m_Value: 0
+  m_Value: 1
   m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
@@ -3147,6 +3147,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 537842753}
     - target: {fileID: 4282262853707055187, guid: a231d69cf311a4e47be4ad939928a81b, type: 3}
+      propertyPath: battleManager
+      value: 
+      objectReference: {fileID: 2101429210}
+    - target: {fileID: 4282262853707055187, guid: a231d69cf311a4e47be4ad939928a81b, type: 3}
       propertyPath: playerActionPanel
       value: 
       objectReference: {fileID: 1771325593}
@@ -3154,6 +3158,10 @@ PrefabInstance:
       propertyPath: targetingController
       value: 
       objectReference: {fileID: 540616204}
+    - target: {fileID: 4282262853707055187, guid: a231d69cf311a4e47be4ad939928a81b, type: 3}
+      propertyPath: unitInspectionController
+      value: 
+      objectReference: {fileID: 1583297470}
     - target: {fileID: 5200647012301106759, guid: a231d69cf311a4e47be4ad939928a81b, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -3190,6 +3198,10 @@ PrefabInstance:
       propertyPath: m_Color.r
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6509465822230930631, guid: a231d69cf311a4e47be4ad939928a81b, type: 3}
+      propertyPath: m_RaycastTarget
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7061839461122308482, guid: a231d69cf311a4e47be4ad939928a81b, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -3212,6 +3224,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7061839461122308482, guid: a231d69cf311a4e47be4ad939928a81b, type: 3}
       propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7391399293510695369, guid: a231d69cf311a4e47be4ad939928a81b, type: 3}
+      propertyPath: m_RaycastTarget
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8740342397734170365, guid: a231d69cf311a4e47be4ad939928a81b, type: 3}
@@ -4891,7 +4907,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 2019153024}
   m_Direction: 0
   m_Value: 0
-  m_Size: 0.99999994
+  m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -6007,6 +6023,56 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.ContentSizeFitter
   m_HorizontalFit: 2
   m_VerticalFit: 2
+--- !u!1 &1583297468
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1583297469}
+  - component: {fileID: 1583297470}
+  m_Layer: 0
+  m_Name: UnitInspectionController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1583297469
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1583297468}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1697342085}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1583297470
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1583297468}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed50f9373f8be51479fdd748c93b4b12, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UnitInspectionController
+  battleManager: {fileID: 2101429210}
+  mainCamera: {fileID: 1521778654}
+  unitLayerMask:
+    serializedVersion: 2
+    m_Bits: 2048
+  raycastDistance: 500
 --- !u!1 &1649102354
 GameObject:
   m_ObjectHideFlags: 0
@@ -6301,6 +6367,7 @@ Transform:
   m_Children:
   - {fileID: 2101429211}
   - {fileID: 799151541}
+  - {fileID: 1583297469}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1707256310

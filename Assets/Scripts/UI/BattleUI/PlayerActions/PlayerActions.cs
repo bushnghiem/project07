@@ -14,6 +14,9 @@ public class PlayerActions : MonoBehaviour
     [SerializeField]
     private BattleManager battleManager;
 
+    [SerializeField]
+    private UnitInspectionController unitInspectionController;
+
     private Unit currentUnit;
 
     private TurnAction moveAction = new MoveAction();
@@ -62,10 +65,23 @@ public class PlayerActions : MonoBehaviour
                 FindFirstObjectByType<ItemTargetingController>();
         }
 
+        if (unitInspectionController == null)
+        {
+            unitInspectionController =
+                FindFirstObjectByType<UnitInspectionController>();
+        }
+
         if (targetingController == null)
         {
             Debug.LogError(
                 "No ItemTargetingController found in scene");
+            return;
+        }
+
+        if (unitInspectionController == null)
+        {
+            Debug.LogError(
+                "No UnitInspectionController found in scene");
             return;
         }
 
@@ -135,6 +151,8 @@ public class PlayerActions : MonoBehaviour
         {
             return;
         }
+
+        unitInspectionController.InspectUnit(currentUnit);
 
         action.Execute(currentUnit);
     }
