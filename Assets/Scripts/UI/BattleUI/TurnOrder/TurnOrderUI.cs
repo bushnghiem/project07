@@ -15,19 +15,19 @@ public class TurnOrderUI : MonoBehaviour
     private void OnEnable()
     {
         TurnEvent.OnUnitTurnStart += HandleTurnChanged;
-
         SpawnEvent.OnUnitSpawned += HandleUnitSpawned;
-
         DeathEvent.OnEntityDeath += HandleEntityDeath;
+
+        UnitInspectionEvent.OnUnitInspected += HandleUnitInspected;
     }
 
     private void OnDisable()
     {
         TurnEvent.OnUnitTurnStart -= HandleTurnChanged;
-
         SpawnEvent.OnUnitSpawned -= HandleUnitSpawned;
-
         DeathEvent.OnEntityDeath -= HandleEntityDeath;
+
+        UnitInspectionEvent.OnUnitInspected -= HandleUnitInspected;
     }
 
     private void Start()
@@ -69,6 +69,10 @@ public class TurnOrderUI : MonoBehaviour
 
             entry.Setup(unit, isCurrentTurn);
 
+            entry.SetInspected(
+                unit == FindFirstObjectByType<UnitInspectionController>().InspectedUnit
+            );
+
             entries.Add(entry);
         }
     }
@@ -84,5 +88,16 @@ public class TurnOrderUI : MonoBehaviour
         }
 
         entries.Clear();
+    }
+
+    private void HandleUnitInspected(Unit inspectedUnit)
+    {
+        foreach (TurnOrderEntryUI entry in entries)
+        {
+            if (entry == null)
+                continue;
+
+            entry.SetInspected(entry.GetUnit() == inspectedUnit);
+        }
     }
 }

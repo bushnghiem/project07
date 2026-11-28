@@ -14,6 +14,12 @@ public class UnitInspectionController : MonoBehaviour
     public Unit ActiveUnit { get; private set; }
     public Unit InspectedUnit { get; private set; }
 
+    public bool CanInspect =>
+        battleManager != null &&
+        battleManager.CurrentPhase == BattlePhase.WaitingForInput &&
+        ActiveUnit != null &&
+        ActiveUnit.IsPlayerControllable;
+
     private void OnEnable()
     {
         TurnEvent.OnUnitTurnStart += HandleTurnStart;
@@ -35,13 +41,8 @@ public class UnitInspectionController : MonoBehaviour
     private void Update()
     {
         // Inspection is only available while the player has control.
-        if (battleManager == null ||
-            battleManager.CurrentPhase != BattlePhase.WaitingForInput ||
-            ActiveUnit == null ||
-            !ActiveUnit.IsPlayerControllable)
-        {
+        if (!CanInspect)
             return;
-        }
 
         if (Input.GetMouseButtonDown(0))
         {
