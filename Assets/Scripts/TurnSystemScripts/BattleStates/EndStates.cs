@@ -55,7 +55,7 @@ public class WinState : BattleState
         SaveManager.Instance.SaveRun();
         SaveManager.Instance.SaveMeta();
 
-        SceneManager.LoadScene("TestGrid");
+        EndScreenManager.Instance.ShowBattleVictoryScreen();
 
         Debug.Log("You Win!");
     }
@@ -70,7 +70,7 @@ public class LoseState : BattleState
         //TurnEvent.OnFightLost?.Invoke();
         SaveManager.Instance.DeleteRun();
         SaveManager.Instance.SaveMeta();
-        SceneManager.LoadScene("MainMenu");
+        EndScreenManager.Instance.ShowLossScreen();
         Debug.Log("You Lose!");
     }
 }

@@ -282,12 +282,12 @@ public class GridMovement : MonoBehaviour
 
         SaveManager.Instance.SaveRun();
 
-        // Change this after fake ending is no longer needed
+        // Current Run Victory for this game, change after more is done
         if (run.currentFloor >= 3)
         {
             SaveManager.Instance.DeleteRun();
             SaveManager.Instance.SaveMeta();
-            SceneManager.LoadScene("MainMenu");
+            EndScreenManager.Instance.ShowRunVictoryScreen();
         }
 
         else
@@ -457,7 +457,7 @@ public class GridMovement : MonoBehaviour
     {
         SaveManager.Instance.DeleteRun();
         SaveManager.Instance.SaveMeta();
-        SceneManager.LoadScene("MainMenu");
+        EndScreenManager.Instance.ShowLossScreen();
         Debug.Log("You Lose!");
     }
 

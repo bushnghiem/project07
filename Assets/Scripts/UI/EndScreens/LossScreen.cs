@@ -1,0 +1,14 @@
+using UnityEngine;
+
+public class LossScreen : AnimatedUI
+{
+    protected override void PlayOpenAnimation()
+    {
+        animator.SetTrigger("Open");
+    }
+
+    protected override void PlayCloseAnimation()
+    {
+        animator.SetTrigger("Close");
+    }
+}
