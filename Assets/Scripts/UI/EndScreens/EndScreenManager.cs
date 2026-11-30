@@ -73,7 +73,7 @@ public class EndScreenManager : MonoBehaviour
     {
         nextScene = sceneName;
         currentScreen.Close();
-        SceneManager.LoadScene(nextScene);
+        //SceneManager.LoadScene(nextScene);
     }
 
     public void OnScreenClosed()
