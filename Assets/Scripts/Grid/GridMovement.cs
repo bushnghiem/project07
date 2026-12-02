@@ -1,5 +1,4 @@
 ﻿using UnityEngine;
-using UnityEngine.SceneManagement;
 using System.Collections;
 
 public class GridMovement : MonoBehaviour
@@ -213,7 +212,7 @@ public class GridMovement : MonoBehaviour
 
         shipHolder.RemovePlayersPassiveEffects();
 
-        SceneManager.LoadScene("SpawnTestScene");
+        SceneTransitionManager.Instance.TransitionTo("SpawnTestScene");
     }
 
     public void HandlePortalTile()
@@ -292,9 +291,8 @@ public class GridMovement : MonoBehaviour
 
         else
         {
-            SceneManager.LoadScene("TestGrid");
+            SceneTransitionManager.Instance.TransitionTo("TestGrid");
         }
-            //SceneManager.LoadScene("TestGrid");
         yield break;
     }
 
@@ -344,7 +342,7 @@ public class GridMovement : MonoBehaviour
 
         SaveManager.Instance.SaveRun();
 
-        SceneManager.LoadScene("SpawnTestScene");
+        SceneTransitionManager.Instance.TransitionTo("SpawnTestScene");
     }
 
     void InteractWithCurrentTile()

@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class EndScreenManager : MonoBehaviour
 {
@@ -11,6 +10,7 @@ public class EndScreenManager : MonoBehaviour
     [SerializeField] private RunVictoryScreen runVictoryScreen;
 
     private AnimatedUI currentScreen;
+    private string nextScene;
 
     private void Awake()
     {
@@ -52,36 +52,33 @@ public class EndScreenManager : MonoBehaviour
         currentScreen.Close();
     }
 
-    public void LoadNextScene(string sceneName)
+    public void ContinueTo(string sceneName)
     {
-        SceneManager.LoadScene(sceneName);
+        if (currentScreen == null)
+            return;
+
+        nextScene = sceneName;
+        currentScreen.Close();
     }
 
     public void LoadMainMenu()
     {
-        LoadNextScene("MainMenu");
+        ContinueTo("MainMenu");
     }
 
     public void LoadGrid()
     {
-        LoadNextScene("TestGrid");
-    }
-
-    private string nextScene;
-
-    public void ContinueTo(string sceneName)
-    {
-        nextScene = sceneName;
-        currentScreen.Close();
-        //SceneManager.LoadScene(nextScene);
+        ContinueTo("TestGrid");
     }
 
     public void OnScreenClosed()
     {
-        if (!string.IsNullOrEmpty(nextScene))
-        {
-            SceneManager.LoadScene(nextScene);
-            nextScene = null;
-        }
+        if (string.IsNullOrEmpty(nextScene))
+            return;
+
+        string sceneToLoad = nextScene;
+        nextScene = null;
+
+        SceneTransitionManager.Instance.TransitionTo(sceneToLoad);
     }
 }

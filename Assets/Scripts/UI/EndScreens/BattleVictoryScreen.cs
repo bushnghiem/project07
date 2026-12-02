@@ -14,7 +14,7 @@ public class BattleVictoryScreen : AnimatedUI
 
     public void OnCloseAnimationFinished()
     {
-        DisableAfterClose();
+        //DisableAfterClose();
         EndScreenManager.Instance.OnScreenClosed();
     }
 }

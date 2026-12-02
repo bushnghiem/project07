@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class MainMenu : MonoBehaviour
@@ -15,7 +14,7 @@ public class MainMenu : MonoBehaviour
 
     public void Continue()
     {
-        SceneManager.LoadScene("TestGrid");
+        SceneTransitionManager.Instance.TransitionTo("TestGrid");
     }
 
     public void StartNewRun()
@@ -40,7 +39,7 @@ public class MainMenu : MonoBehaviour
         MetaManager.Instance.totalRuns++;
         SaveManager.Instance.SaveMeta();
 
-        SceneManager.LoadScene("TestGrid");
+        SceneTransitionManager.Instance.TransitionTo("TestGrid");
     }
 
     public void Options()

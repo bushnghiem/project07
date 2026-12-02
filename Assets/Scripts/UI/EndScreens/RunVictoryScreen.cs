@@ -11,4 +11,11 @@ public class RunVictoryScreen : AnimatedUI
     {
         animator.SetTrigger("Close");
     }
+
+    public void OnCloseAnimationFinished()
+    {
+        //DisableAfterClose();
+        EndScreenManager.Instance.OnScreenClosed();
+    }
+
 }
