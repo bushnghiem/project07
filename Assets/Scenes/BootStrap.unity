@@ -440,6 +440,7 @@ MonoBehaviour:
       isDead: 0
       statModifiers: []
       items: []
+    selectedShipTemplateID: 
     activeQuests: []
     runCurrency: 0
     runKeys: 0
@@ -618,7 +619,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c59c54261d2ca4049bde5ae5afaf88bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MetaManager
-  metaShips: []
+  shipDatabase: {fileID: 11400000, guid: 0addfaec275b0c84db62d6d9c679ff18, type: 2}
+  metaShips:
+  - templateID: 0
+    isUnlocked: 1
+    unlockedColorIndices: 
+    totalWins: 0
+    totalRuns: 0
+  - templateID: ship_scrap_driller
+    isUnlocked: 0
+    unlockedColorIndices: 
+    totalWins: 0
+    totalRuns: 0
   metaCurrency: 0
   totalWins: 0
   totalRuns: 0

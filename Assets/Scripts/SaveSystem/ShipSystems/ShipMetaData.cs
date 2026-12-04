@@ -9,9 +9,8 @@ public class ShipMetaData
 
     public bool isUnlocked;
 
-    public HashSet<int> unlockedColorIndices = new();
+    public List<int> unlockedColorIndices = new();
 
     public int totalWins;
     public int totalRuns;
 }
-

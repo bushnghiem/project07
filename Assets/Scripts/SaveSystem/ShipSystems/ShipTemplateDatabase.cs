@@ -11,7 +11,24 @@ public class ShipTemplateDatabase : ScriptableObject
 
     public void Initialize()
     {
-        lookup = templates.ToDictionary(t => t.TemplateID);
+        lookup = new Dictionary<string, ShipTemplate>();
+
+        foreach (ShipTemplate template in templates)
+        {
+            if (template == null)
+                continue;
+
+            if (lookup.ContainsKey(template.TemplateID))
+            {
+                Debug.LogError(
+                    $"Duplicate Ship Template ID: {template.TemplateID}"
+                );
+
+                continue;
+            }
+
+            lookup.Add(template.TemplateID, template);
+        }
     }
 
     public ShipTemplate GetTemplate(string id)

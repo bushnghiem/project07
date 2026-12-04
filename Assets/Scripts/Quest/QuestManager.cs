@@ -143,12 +143,54 @@ public class QuestManager : MonoBehaviour
 
     public void NotifyEvent(QuestEvent questEvent)
     {
+        Debug.Log("QuestManager.NotifyEvent called");
+
+        if (RunManager.Instance == null)
+        {
+            Debug.LogError("RunManager.Instance is NULL!");
+            return;
+        }
+
         var run = RunManager.Instance.CurrentRun;
+
+        if (run == null)
+        {
+            Debug.LogError("CurrentRun is NULL!");
+            return;
+        }
+
+        if (run.activeQuests == null)
+        {
+            Debug.LogError("ActiveQuests collection is NULL!");
+            return;
+        }
+
+        Debug.Log($"Active quests: {run.activeQuests.Count}");
 
         foreach (var quest in run.activeQuests)
         {
+            if (quest == null)
+            {
+                Debug.LogError("An entry in activeQuests is NULL!");
+                continue;
+            }
+
             if (!quest.IsActive)
                 continue;
+
+            if (quest.quest == null)
+            {
+                Debug.LogError("Active quest has NULL quest data!");
+                continue;
+            }
+
+            if (quest.quest.objective == null)
+            {
+                Debug.LogError(
+                    $"Quest '{quest.quest.name}' has a NULL objective!"
+                );
+                continue;
+            }
 
             string failureReason =
                 quest.quest.objective.HandleEvent(

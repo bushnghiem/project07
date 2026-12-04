@@ -284,8 +284,18 @@ public class GridMovement : MonoBehaviour
         // Current Run Victory for this game, change after more is done
         if (run.currentFloor >= 3)
         {
+            MetaManager.Instance.totalWins++;
+
+            ShipMetaData shipMeta =
+                MetaManager.Instance.GetOrCreateShipMeta(
+                    run.selectedShipTemplateID
+                );
+
+            shipMeta.totalWins++;
+
             SaveManager.Instance.DeleteRun();
             SaveManager.Instance.SaveMeta();
+
             EndScreenManager.Instance.ShowRunVictoryScreen();
         }
 
@@ -445,6 +455,12 @@ public class GridMovement : MonoBehaviour
 
         if (run.team.Count <= 0)
         {
+            if (GridUIManager.Instance != null)
+            {
+                GridUIManager.Instance.SetState(UIState.GameOver);
+                Debug.Log(GridUIManager.Instance.CurrentState);
+            }
+
             Debug.Log("No Players!");
             RunLost();
         }

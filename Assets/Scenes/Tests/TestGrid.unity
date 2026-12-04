@@ -8508,7 +8508,8 @@ MonoBehaviour:
   enemyUnitPrefab: {fileID: 8253756129412509392, guid: 1ff7513c1271612409931f4defb8a356, type: 3}
   playerAnchor: {fileID: 638226480}
   enemyAnchor: {fileID: 742707783}
-  aiDatabase: {fileID: 0}
+  aiDatabase: {fileID: 11400000, guid: a6128930e163a694b89bbae55b0bd190, type: 2}
+  itemDatabase: {fileID: 11400000, guid: bfaea5ec0055b8a4ea4be52c7bee643b, type: 2}
 --- !u!4 &1976219049
 Transform:
   m_ObjectHideFlags: 0

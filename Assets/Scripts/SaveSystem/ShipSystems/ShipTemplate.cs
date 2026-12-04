@@ -101,4 +101,41 @@ public class ShipTemplate : ScriptableObject
 
     [SerializeField] private string startingProjectileID;
     public string StartingProjectileID => startingProjectileID;
+
+    public List<ItemSaveData> CreateStartingItemData()
+    {
+        List<ItemSaveData> items = new List<ItemSaveData>();
+
+        // Active item
+        if (!string.IsNullOrEmpty(startingActiveItemID))
+        {
+            items.Add(new ItemSaveData
+            {
+                itemID = startingActiveItemID
+            });
+        }
+
+        // Passive items
+        foreach (string itemID in startingPassiveItemIDs)
+        {
+            if (string.IsNullOrEmpty(itemID))
+                continue;
+
+            items.Add(new ItemSaveData
+            {
+                itemID = itemID
+            });
+        }
+
+        // Projectile
+        if (!string.IsNullOrEmpty(startingProjectileID))
+        {
+            items.Add(new ItemSaveData
+            {
+                itemID = startingProjectileID
+            });
+        }
+
+        return items;
+    }
 }

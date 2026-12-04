@@ -69,5 +69,6 @@ MonoBehaviour:
   projectileSpawnRadius: 2
   collisionMaterial: 0
   startingActiveItemID: active_heal_100
-  startingPassiveItemIDs: []
+  startingPassiveItemIDs:
+  - passive_all_rust
   startingProjectileID: projectile_iron_ball

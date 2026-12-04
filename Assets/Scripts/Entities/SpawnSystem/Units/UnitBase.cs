@@ -128,7 +128,10 @@ public abstract class UnitBase : MonoBehaviour, Unit, IInspectable
         }
 
         collisionVFXProfile = GetComponent<CollisionVFXProfile>();
-
+        Debug.Log(
+        $"{gameObject.name} Awake | " +
+        $"Item Database: {itemDatabaseRef}"
+        );
     }
 
     protected virtual void OnDestroy()
@@ -142,10 +145,17 @@ public abstract class UnitBase : MonoBehaviour, Unit, IInspectable
     public virtual void Initialize(ShipRunData data)
     {
         runData = data;
+
         template = shipDatabase.GetTemplate(runData.templateID);
+
         collisionVFXProfile?.SetMaterial(template.CollisionMaterial);
+
         audioComp.SetUp();
+
         ApplyStats();
+
+        // Restore items after the ship's base stats are initialized.
+        RestoreItemsFromRunData();
     }
 
     protected virtual void ApplyStats()
@@ -665,6 +675,11 @@ public abstract class UnitBase : MonoBehaviour, Unit, IInspectable
         shotModifiers.Remove(modifier);
     }
 
+    public void SetItemDataBaseRef(ItemDatabase database)
+    {
+        itemDatabaseRef = database;
+    }
+
     public void AddItemToRunData(Item item)
     {
         if (item == null)
@@ -760,8 +775,10 @@ public abstract class UnitBase : MonoBehaviour, Unit, IInspectable
             Item existingItem = GetItem(item.slotType);
 
             if (existingItem != null)
-                Debug.Log("Not Passive Remove old Item");
-                RemoveItem(existingItem);
+{
+    Debug.Log("Not Passive Remove old Item");
+    RemoveItem(existingItem);
+}
         }
 
         item.OnAcquire(this);
@@ -868,6 +885,44 @@ public abstract class UnitBase : MonoBehaviour, Unit, IInspectable
             occupiedSlots.Add(item.slotType);
             return false;
         });
+    }
+
+    protected virtual void RestoreItemsFromRunData()
+    {
+        if (runData.items == null)
+            return;
+
+        if (itemDatabaseRef == null)
+        {
+            Debug.LogError("ItemDatabase reference is missing!");
+            return;
+        }
+
+        foreach (ItemSaveData itemData in runData.items)
+        {
+            if (itemData == null ||
+                string.IsNullOrEmpty(itemData.itemID))
+                continue;
+
+            Item item = itemDatabaseRef.GetItem(itemData.itemID);
+
+            if (item == null)
+            {
+                Debug.LogWarning(
+                    $"Could not restore item: {itemData.itemID}"
+                );
+
+                continue;
+            }
+
+            // Apply the item without adding another save entry.
+            item.OnAcquire(this);
+        }
+
+        statsDirty = true;
+        RefreshDerivedStats();
+
+        RefreshItemDebug();
     }
 
     public void ClearAllStatModifiers()

@@ -11,6 +11,8 @@ public class UnitSpawner : MonoBehaviour
 
     public AIDatabase aiDatabase;
 
+    public ItemDatabase itemDatabase;
+
     public void SetAnchorPositions(
         Vector3 playerAnchorPos,
         Vector3 enemyAnchorPos)
@@ -256,6 +258,7 @@ public class UnitSpawner : MonoBehaviour
             return;
         }
 
+        unit.SetItemDataBaseRef(itemDatabase);
         unit.Initialize(data);
 
         Enemy enemy = unit as Enemy;

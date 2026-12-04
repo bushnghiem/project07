@@ -202,12 +202,13 @@ public class Player : UnitBase
 
     private void HandleDeath()
     {
-        Death(); // Signal death event for effects
-        Kill();
         QuestManager.Instance.NotifyEvent(
             new QuestEvent(
                 QuestEventType.PlayerDied,
                 playerId: DisplayName));
+
+        Death(); // Signal death event for effects
+        Kill();
     }
 
     private void EnsureExecutor()

@@ -13,6 +13,7 @@ public class RunData
 
     public FormationData playerFormation;
     public List<ShipRunData> team = new List<ShipRunData>();
+    public string selectedShipTemplateID;
 
     public List<QuestInstance> activeQuests = new();
 

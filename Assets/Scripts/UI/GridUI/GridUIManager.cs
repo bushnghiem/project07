@@ -10,7 +10,8 @@ public enum UIState
     Shop,
     Chest,
     Fleet,
-    BossReward
+    BossReward,
+    GameOver
 }
 
 public class GridUIManager : MonoBehaviour
@@ -77,6 +78,9 @@ public class GridUIManager : MonoBehaviour
 
     public void ClearState()
     {
+        if (CurrentState == UIState.GameOver)
+            return;
+
         CurrentState = UIState.None;
         gridMove.SetInputLocked(false);
         Debug.Log("can move");

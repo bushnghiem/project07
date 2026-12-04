@@ -82,12 +82,12 @@ public class StatusEffectController : MonoBehaviour
 
         OnEffectsChanged?.Invoke();
         OnEffectApplied?.Invoke(instance);
-        /*
+        
         Debug.Log(
             $"Applied effect: {data.name} | " +
             $"stacks={stacks} on {unit}"
         );
-        */
+        
     }
 
     private void HandleEffectModifiersChanged()
