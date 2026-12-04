@@ -916,6 +916,10 @@ public abstract class UnitBase : MonoBehaviour, Unit, IInspectable
             }
 
             // Apply the item without adding another save entry.
+            Debug.Log(
+                $"Aquired Item: {item.itemName}"
+            );
+
             item.OnAcquire(this);
         }
 

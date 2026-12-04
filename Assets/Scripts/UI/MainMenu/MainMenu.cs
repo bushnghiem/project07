@@ -71,12 +71,11 @@ public class MainMenu : MonoBehaviour
 
             templateID = selectedShip.TemplateID,
 
-            /*
+            
             currentHealth = selectedShip.GetBaseStat(
                 ShipStatType.MaxHealth
             ),
-            */
-            currentHealth = 10,
+            
 
             currentCharges = Mathf.RoundToInt(
                 selectedShip.GetBaseStat(

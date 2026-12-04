@@ -18,7 +18,6 @@ public class Enemy : UnitBase
     public override bool IsPlayerControllable => false;
 
     public ProjectileDatabase projectileDatabase;
-    public ItemDatabase itemDatabase; // Assign it
 
     protected override void Awake()
     {
@@ -49,6 +48,7 @@ public class Enemy : UnitBase
         healthComp.OnDeath -= HandleDeath;
     }
 
+
     public override void Initialize(ShipRunData data)
     {
         base.Initialize(data);
@@ -59,21 +59,8 @@ public class Enemy : UnitBase
         float shotStrength = GetStat(ShipStatType.ShotStrength);
 
         clickAndFlingComp.SetForces(moveStrength, shotStrength);
-        InitializeItems();
+
         RefreshItemDebug();
-    }
-
-    // Initialize all items from run data
-    private void InitializeItems()
-    {
-        if (runData.items == null) return;
-
-        foreach (var itemSave in runData.items)
-        {
-            Item item = itemDatabase.GetItem(itemSave.itemID);
-            if (item != null)
-                item.OnAcquire(this);
-        }
     }
 
     public override void EquipProjectile(ProjectileItem proj)

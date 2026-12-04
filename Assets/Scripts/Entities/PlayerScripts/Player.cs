@@ -14,7 +14,6 @@ public class Player : UnitBase
 
     public override bool IsPlayerControllable => true;
     public ProjectileDatabase projectileDatabase; // Make sure it is assigned
-    public ItemDatabase itemDatabase; // Make sure it is assigned
 
     private UnitActionExecutor executor;
 
@@ -50,18 +49,10 @@ public class Player : UnitBase
         chargeComp.OnChargeChanged -= HandleChargeChanged;
     }
 
+
     public override void Initialize(ShipRunData data)
     {
-        itemDatabaseRef = itemDatabase;
         base.Initialize(data);
-
-        ClearAllStatModifiers();
-        passiveItems.Clear();
-
-        projectileEffectModifiers.Clear();
-        onShootEffectsFromProjectile.Clear();
-
-        InitializeItems();
 
         float moveStrength = GetStat(ShipStatType.MoveStrength);
         float shotStrength = GetStat(ShipStatType.ShotStrength);
@@ -78,22 +69,6 @@ public class Player : UnitBase
         RefreshItemDebug();
 
         SpawnEvent.OnUnitSpawned?.Invoke(this);
-    }
-
-    private void InitializeItems()
-    {
-        if (runData.items == null) return;
-
-        CleanInventory();
-
-        foreach (var itemSave in runData.items)
-        {
-            Item item = itemDatabase.GetItem(itemSave.itemID);
-            if (item != null)
-            {
-                item.OnAcquire(this);
-            }
-        }
     }
 
     public override void EquipProjectile(ProjectileItem proj)
