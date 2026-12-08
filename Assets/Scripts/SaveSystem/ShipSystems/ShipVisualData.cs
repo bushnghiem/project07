@@ -14,4 +14,7 @@ public class ShipVisualData : ScriptableObject
 
     [Header("Optional")]
     public Material overrideMaterial;
+
+    [Header("Movement Trail")]
+    public TrailVisualData movementTrail;
 }

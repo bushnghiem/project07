@@ -59,6 +59,7 @@ GameObject:
   - component: {fileID: 2078749475908147047}
   - component: {fileID: 9038486676103597602}
   - component: {fileID: 3719128490492048895}
+  - component: {fileID: 3729899591439419351}
   m_Layer: 9
   m_Name: Enemy
   m_TagString: Untagged
@@ -180,7 +181,6 @@ MonoBehaviour:
   clickAndFlingComp: {fileID: 0}
   aiController: {fileID: 0}
   projectileDatabase: {fileID: 11400000, guid: 629b14458ca5a9f44841fc000b5eb679, type: 2}
-  itemDatabase: {fileID: 11400000, guid: bfaea5ec0055b8a4ea4be52c7bee643b, type: 2}
 --- !u!114 &3374685751876068217
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -310,6 +310,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShipVisualController
   visualRoot: {fileID: 7143293876257182204}
+  trailController: {fileID: 3729899591439419351}
 --- !u!135 &4650714341274761275
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -412,3 +413,16 @@ MonoBehaviour:
   maximumImpactSpeed: 20
   minimumParticleSize: 0.5
   maximumParticleSize: 2
+--- !u!114 &3729899591439419351
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8253756129412509392}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb74ec92773de734aa2809283e1240f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MovementTrailController
+  trailRoot: {fileID: 2621244759591998727}

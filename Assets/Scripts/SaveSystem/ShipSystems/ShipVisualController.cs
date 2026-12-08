@@ -6,6 +6,8 @@ public class ShipVisualController : MonoBehaviour
 
     private GameObject currentVisual;
 
+    [SerializeField] private MovementTrailController trailController;
+
     public void ApplyVisuals(ShipVisualData visualData)
     {
         if (visualData == null)
@@ -35,6 +37,13 @@ public class ShipVisualController : MonoBehaviour
                 renderer.material = visualData.overrideMaterial;
             }
         }
+
+        Rigidbody rb = GetComponent<Rigidbody>();
+
+        trailController?.Initialize(
+            visualData.movementTrail,
+            rb
+        );
     }
 
     public void HideVisuals()

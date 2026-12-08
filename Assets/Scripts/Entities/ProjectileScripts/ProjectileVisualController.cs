@@ -6,6 +6,8 @@ public class ProjectileVisualController : MonoBehaviour
 
     private GameObject currentVisual;
 
+    [SerializeField] private MovementTrailController trailController;
+
     public void ApplyVisuals(ProjectileVisualData visualData)
     {
         if (visualData == null)
@@ -33,6 +35,13 @@ public class ProjectileVisualController : MonoBehaviour
                     visualData.overrideMaterial;
             }
         }
+
+        Rigidbody rb = GetComponent<Rigidbody>();
+
+        trailController?.Initialize(
+            visualData.movementTrail,
+            rb
+        );
     }
 
     public void HideVisuals()

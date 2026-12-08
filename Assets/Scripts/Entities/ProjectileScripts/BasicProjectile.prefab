@@ -24,6 +24,7 @@ GameObject:
   - component: {fileID: 2850407758660713487}
   - component: {fileID: 8090892509201393239}
   - component: {fileID: 8708162074648796143}
+  - component: {fileID: 8901405676273568264}
   m_Layer: 8
   m_Name: BasicProjectile
   m_TagString: Untagged
@@ -236,6 +237,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectileVisualController
   visualRoot: {fileID: 6325121989554832423}
+  trailController: {fileID: 8901405676273568264}
 --- !u!82 &3844388637100374684
 AudioSource:
   m_ObjectHideFlags: 0
@@ -400,6 +402,19 @@ MonoBehaviour:
   maximumImpactSpeed: 20
   minimumParticleSize: 0.5
   maximumParticleSize: 2
+--- !u!114 &8901405676273568264
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5911925321295324075}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb74ec92773de734aa2809283e1240f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MovementTrailController
+  trailRoot: {fileID: 6325121989554832423}
 --- !u!1 &7202957593706038872
 GameObject:
   m_ObjectHideFlags: 0
