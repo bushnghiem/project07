@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 public class MovementTrailController : MonoBehaviour
@@ -9,10 +8,12 @@ public class MovementTrailController : MonoBehaviour
     private TrailVisualData currentData;
 
     private Rigidbody rb;
-
     private ParticleSystem[] particleSystems;
 
-    private bool wasMoving;
+    private bool intentionalMovement;
+    private bool wasEmitting;
+
+    private float stoppedTimer;
 
     public void Initialize(
         TrailVisualData data,
@@ -44,7 +45,28 @@ public class MovementTrailController : MonoBehaviour
         particleSystems =
             currentTrail.GetComponentsInChildren<ParticleSystem>(true);
 
-        wasMoving = false;
+        intentionalMovement = false;
+        wasEmitting = false;
+        stoppedTimer = 0f;
+    }
+
+    public void BeginMovement()
+    {
+        if (currentData == null ||
+            currentData.emissionMode !=
+            TrailEmissionMode.IntentionalMovement)
+            return;
+
+        intentionalMovement = true;
+        stoppedTimer = 0f;
+    }
+
+    public void EndMovement()
+    {
+        intentionalMovement = false;
+        stoppedTimer = 0f;
+
+        SetEmission(false);
     }
 
     private void Update()
@@ -58,33 +80,43 @@ public class MovementTrailController : MonoBehaviour
             rb.linearVelocity.magnitude >=
             currentData.minimumVelocity;
 
-        if (moving == wasMoving)
-            return;
-
-        wasMoving = moving;
-
-        if (moving)
-            StartEmission();
-        else
-            StopEmission();
-    }
-
-    private void StartEmission()
-    {
-        if (particleSystems == null)
-            return;
-
-        foreach (var ps in particleSystems)
+        switch (currentData.emissionMode)
         {
-            if (ps == null)
-                continue;
+            case TrailEmissionMode.VelocityBased:
 
-            ps.Play();
+                SetEmission(moving);
+
+                break;
+
+            case TrailEmissionMode.IntentionalMovement:
+
+                if (!intentionalMovement)
+                    return;
+
+                if (moving)
+                {
+                    stoppedTimer = 0f;
+                    SetEmission(true);
+                }
+                else
+                {
+                    stoppedTimer += Time.deltaTime;
+
+                    if (stoppedTimer >= currentData.stopDelay)
+                        EndMovement();
+                }
+
+                break;
         }
     }
 
-    private void StopEmission()
+    private void SetEmission(bool active)
     {
+        if (wasEmitting == active)
+            return;
+
+        wasEmitting = active;
+
         if (particleSystems == null)
             return;
 
@@ -93,15 +125,20 @@ public class MovementTrailController : MonoBehaviour
             if (ps == null)
                 continue;
 
-            ps.Stop(
-                true,
-                ParticleSystemStopBehavior.StopEmitting
-            );
+            if (active)
+                ps.Play();
+            else
+                ps.Stop(
+                    true,
+                    ParticleSystemStopBehavior.StopEmitting
+                );
         }
     }
 
     public void DestroyTrail()
     {
+        EndMovement();
+
         if (currentTrail != null)
         {
             Destroy(currentTrail);

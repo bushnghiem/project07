@@ -92,6 +92,8 @@ public abstract class UnitBase : MonoBehaviour, Unit, IInspectable
 
     public ActionContext ActionContext => actionContext;
 
+    protected MovementTrailController movementTrail;
+
     public void AssignActionContext(ActionContext context)
     {
         actionContext = context;
@@ -121,6 +123,7 @@ public abstract class UnitBase : MonoBehaviour, Unit, IInspectable
         statusController = GetComponent<StatusEffectController>();
         audioComp = GetComponent<ShipAudioComponent>();
         statusController = GetComponent<StatusEffectController>();
+        movementTrail = GetComponent<MovementTrailController>();
 
         if (statusController != null)
         {
@@ -1325,5 +1328,15 @@ public abstract class UnitBase : MonoBehaviour, Unit, IInspectable
                 ? "Player Ship"
                 : "Enemy Ship"
         };
+    }
+
+    public void BeginMovementTrail()
+    {
+        movementTrail?.BeginMovement();
+    }
+
+    public void EndMovementTrail()
+    {
+        movementTrail?.EndMovement();
     }
 }

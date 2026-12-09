@@ -42,6 +42,8 @@ public class ProjectileInstance : MonoBehaviour, Entity, IInspectable
 
     public bool HasStopped { get; private set; }
 
+    private MovementTrailController movementTrail;
+
 
     private void Awake()
     {
@@ -56,6 +58,7 @@ public class ProjectileInstance : MonoBehaviour, Entity, IInspectable
         audioComp = GetComponent<ProjectileAudioComponent>();
         movementController = GetComponent<ProjectileMovementController>();
         collisionVFXProfile = GetComponent<CollisionVFXProfile>();
+        movementTrail = GetComponent<MovementTrailController>();
     }
 
     public void Initialize(
@@ -198,6 +201,7 @@ public class ProjectileInstance : MonoBehaviour, Entity, IInspectable
     {
         foreach (var r in renderers) r.enabled = false;
         visualController?.HideVisuals();
+        movementTrail?.DestroyTrail();
     }
 
     public void Kill()

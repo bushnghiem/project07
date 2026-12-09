@@ -13,7 +13,9 @@ MonoBehaviour:
   m_Name: SmokeTrail
   m_EditorClassIdentifier: Assembly-CSharp::TrailVisualData
   trailPrefab: {fileID: 3501226847859313593, guid: fef829e70db785d4ab58d4a4673f6feb, type: 3}
+  emissionMode: 0
   localPosition: {x: 0, y: 0, z: 0}
   localRotation: {x: 0, y: 0, z: 0}
   scale: 1
-  minimumVelocity: 0.1
+  minimumVelocity: 1
+  stopDelay: 0.25

@@ -71,4 +71,4 @@ MonoBehaviour:
   startingActiveItemID: active_heal_100
   startingPassiveItemIDs:
   - passive_all_rust
-  startingProjectileID: projectile_iron_ball
+  startingProjectileID: projectile_missile

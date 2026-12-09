@@ -51,6 +51,8 @@ public class UnitActionExecutor : MonoBehaviour
                 action.powerPercent
             );
 
+        action.actor.BeginMovementTrail();
+
         rb.AddForce(
             action.direction.normalized * force,
             ForceMode.Impulse
