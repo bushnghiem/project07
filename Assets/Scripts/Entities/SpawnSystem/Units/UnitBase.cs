@@ -94,6 +94,8 @@ public abstract class UnitBase : MonoBehaviour, Unit, IInspectable
 
     protected MovementTrailController movementTrail;
 
+    private bool deathAudioPlayed;
+
     public void AssignActionContext(ActionContext context)
     {
         actionContext = context;
@@ -117,6 +119,11 @@ public abstract class UnitBase : MonoBehaviour, Unit, IInspectable
     {
         rb = GetComponent<Rigidbody>();
         healthComp = GetComponent<HealthComponent>();
+        if (healthComp != null)
+        {
+            healthComp.OnDeath += HandleAudioDeath;
+        }
+
         chargeComp = GetComponent<ChargeComponent>();
         collisionDamageComp = GetComponent<DamageOnCollision>();
         effectController = GetComponent<EffectController>();
@@ -142,6 +149,11 @@ public abstract class UnitBase : MonoBehaviour, Unit, IInspectable
         if (statusController != null)
         {
             statusController.OnEffectsChanged -= OnStatusEffectsChanged;
+        }
+
+        if (healthComp != null)
+        {
+            healthComp.OnDeath -= HandleAudioDeath;
         }
     }
 
@@ -1338,5 +1350,15 @@ public abstract class UnitBase : MonoBehaviour, Unit, IInspectable
     public void EndMovementTrail()
     {
         movementTrail?.EndMovement();
+    }
+
+    private void HandleAudioDeath()
+    {
+        if (deathAudioPlayed)
+            return;
+
+        deathAudioPlayed = true;
+
+        audioComp?.PlayDeath();
     }
 }

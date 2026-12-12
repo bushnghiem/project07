@@ -3,16 +3,17 @@ using UnityEngine;
 public class AudioHandle
 {
     private PooledAudioSource source;
-    private SoundDefinition sound;
+    private int playbackID;
 
-    public bool IsPlaying => source != null && source.IsBusy;
+    public bool IsPlaying =>
+        source != null && source.IsPlaying(playbackID);
 
     public AudioHandle(
         PooledAudioSource source,
-        SoundDefinition sound)
+        int playbackID)
     {
         this.source = source;
-        this.sound = sound;
+        this.playbackID = playbackID;
     }
 
     public void Stop()
@@ -20,13 +21,7 @@ public class AudioHandle
         if (source == null)
             return;
 
-        source.Stop();
-
-        if (AudioManager.Instance != null)
-        {
-            AudioManager.Instance.ReleaseInstance(sound);
-        }
-
+        source.Stop(playbackID);
         source = null;
     }
 
@@ -35,6 +30,24 @@ public class AudioHandle
         if (source == null)
             return;
 
-        source.transform.position = position;
+        source.SetPosition(playbackID, position);
+    }
+
+    // Volume is a multiplier of the original sound volume.
+    public void SetVolume(float multiplier)
+    {
+        if (source == null)
+            return;
+
+        source.SetVolume(playbackID, multiplier);
+    }
+
+    // Pitch is an absolute pitch value.
+    public void SetPitch(float pitch)
+    {
+        if (source == null)
+            return;
+
+        source.SetPitch(playbackID, pitch);
     }
 }

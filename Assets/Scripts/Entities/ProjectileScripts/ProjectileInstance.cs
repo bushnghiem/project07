@@ -206,6 +206,7 @@ public class ProjectileInstance : MonoBehaviour, Entity, IInspectable
 
     public void Kill()
     {
+        audioComp?.StopLifetimeSound();
         DisablePhysics();
         DisableVisuals();
         Destroy(gameObject, 1f);
@@ -272,6 +273,8 @@ public class ProjectileInstance : MonoBehaviour, Entity, IInspectable
         deathProcessed = true;
 
         CancelInvoke();
+
+        audioComp?.PlayDeath();
 
         if (effectController != null)
         {

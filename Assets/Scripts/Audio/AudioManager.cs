@@ -65,67 +65,55 @@ public class AudioManager : MonoBehaviour
         SoundDefinition sound,
         Vector3 position)
     {
+        if (sound == null)
+            return null;
+
         if (sound.spatial)
-        {
             position.y = ListenerPosition.y;
-        }
 
         if (sound.clips == null || sound.clips.Length == 0)
             return null;
 
         // Cooldown
-
         if (cooldowns.TryGetValue(sound, out float next))
         {
             if (Time.time < next)
                 return null;
-
         }
 
-        cooldowns[sound] = Time.time + sound.cooldown;
-
         // Max instances
-
         if (!instances.ContainsKey(sound))
             instances[sound] = 0;
 
         if (instances[sound] >= sound.maxInstances)
             return null;
 
-
         if (pool == null)
         {
             Debug.LogError("AudioPool missing from AudioManager");
             return null;
-
         }
 
-        PooledAudioSource source =
-            pool.GetFreeSource();
+        PooledAudioSource source = pool.GetFreeSource();
 
         if (source == null)
             return null;
 
-
+        // Reserve instance.
         instances[sound]++;
 
-        source.Play(sound, position);
+        // Only start cooldown after successful allocation.
+        cooldowns[sound] = Time.time + sound.cooldown;
 
-        if (!sound.loop)
-        {
-            StartCoroutine(
-                RemoveInstance(sound, source));
-        }
-        return new AudioHandle(source, sound);
-    }
+        int playbackID = source.Play(
+            sound,
+            position,
+            (finishedSource, finishedID) =>
+            {
+                ReleaseInstance(sound);
+            });
 
-    System.Collections.IEnumerator RemoveInstance(
-    SoundDefinition sound,
-    PooledAudioSource src)
-    {
-        yield return new WaitWhile(() => src.IsBusy);
-
-        instances[sound] = Mathf.Max(0, instances[sound] - 1);
+        return new AudioHandle(source, playbackID);
     }
 
     public void ReleaseInstance(SoundDefinition sound)

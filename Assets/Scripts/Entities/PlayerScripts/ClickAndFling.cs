@@ -8,6 +8,7 @@ public class ClickAndFling : MonoBehaviour
     Quaternion startRotation;
 
     private UnitBase owner;
+    private ShipAudioComponent shipAudio;
 
     Vector3 mouseStart;
 
@@ -43,6 +44,7 @@ public class ClickAndFling : MonoBehaviour
         startRotation = transform.rotation;
 
         owner = GetComponent<UnitBase>();
+        shipAudio = GetComponent<ShipAudioComponent>();
 
         if (golfBar == null)
         {
@@ -68,7 +70,7 @@ public class ClickAndFling : MonoBehaviour
             isDragging = false;
             golfBar?.ResetBar();
             FlingEvent.PowerChanged(0f);
-
+            shipAudio?.EndCharge();
         }
     }
 
@@ -101,6 +103,8 @@ public class ClickAndFling : MonoBehaviour
         if (BattleUIManager.Instance != null &&
             BattleUIManager.Instance.IsOverlayOpen())
         {
+            shipAudio?.EndCharge();
+
             isDragging = false;
             return;
         }
@@ -151,6 +155,8 @@ public class ClickAndFling : MonoBehaviour
 
             isDragging = true;
 
+            shipAudio?.BeginCharge(currentActionType);
+
             mouseStart = Input.mousePosition;
 
             transform.rotation = startRotation;
@@ -195,6 +201,8 @@ public class ClickAndFling : MonoBehaviour
 
         FlingEvent.PowerChanged(t);
 
+        shipAudio?.UpdateCharge(t);
+
         golfBar?.UpdateDrag(Input.mousePosition);
     }
 
@@ -202,6 +210,8 @@ public class ClickAndFling : MonoBehaviour
     {
         if (!flingable)
             return;
+
+        shipAudio?.EndCharge();
 
         Vector3 drag =
             Input.mousePosition -

@@ -20,8 +20,8 @@ MonoBehaviour:
     sourceID: explosion
   radius: 3
   damage: 25
-  force: 200
-  upwardModifier: 2
+  force: 100
+  upwardModifier: 0
   damageLayers:
     serializedVersion: 2
     m_Bits: 4294967295
