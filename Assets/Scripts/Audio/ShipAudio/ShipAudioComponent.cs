@@ -62,6 +62,7 @@ public class ShipAudioComponent : MonoBehaviour
 
     public void BeginCharge(ActionType actionType)
     {
+        Debug.Log("Begin Charge");
         EndCharge();
 
         if (audioData == null)
@@ -88,6 +89,7 @@ public class ShipAudioComponent : MonoBehaviour
 
     public void UpdateCharge(float power)
     {
+        Debug.Log("Update Charge");
         if (chargeHandle == null)
             return;
 
@@ -103,6 +105,7 @@ public class ShipAudioComponent : MonoBehaviour
 
     public void EndCharge()
     {
+        Debug.Log("End Charge");
         chargeHandle?.Stop();
         chargeHandle = null;
     }

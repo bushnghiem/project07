@@ -293,14 +293,9 @@ public class ClickAndFling : MonoBehaviour
         if (!flingable)
             return;
 
-        flingable = false;
-        isDragging = false;
-
-        golfBar?.ResetBar();
+        SetFlingable(false);
 
         owner.ClearAPPreview();
-
-        FlingEvent.PowerChanged(0f);
 
         FlingEvent.FlingTargetingEnded();
 
