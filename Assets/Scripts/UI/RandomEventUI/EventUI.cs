@@ -126,8 +126,71 @@ public class EventUI : MonoBehaviour
                         return false;
                     break;
 
+                case ConditionType.HasCharges:
+                    {
+                        bool foundPlayer = false;
+
+                        foreach (var player in EventManager.Instance.shipHolder.allPlayers)
+                        {
+                            if (player != null &&
+                                player.GetCurrentCharges() >= condition.value)
+                            {
+                                foundPlayer = true;
+                                break;
+                            }
+                        }
+
+                        if (!foundPlayer)
+                            return false;
+
+                        break;
+                    }
+
+                case ConditionType.HasItem:
+                    if (!RewardManager.Instance.AnyPlayerHasItem(condition.item))
+                        return false;
+                    break;
+
                 case ConditionType.LowHealth:
-                    // Implement if needed
+                    {
+                        bool foundPlayer = false;
+
+                        foreach (var player in EventManager.Instance.shipHolder.allPlayers)
+                        {
+                            if (player != null && player.CurrentHealth <= condition.value)
+                            {
+                                foundPlayer = true;
+                                break;
+                            }
+                        }
+
+                        if (!foundPlayer)
+                            return false;
+
+                        break;
+                    }
+
+                case ConditionType.HasHealth:
+                    {
+                        bool foundPlayer = false;
+
+                        foreach (var player in EventManager.Instance.shipHolder.allPlayers)
+                        {
+                            if (player != null && player.CurrentHealth >= condition.value)
+                            {
+                                foundPlayer = true;
+                                break;
+                            }
+                        }
+
+                        if (!foundPlayer)
+                            return false;
+
+                        break;
+                    }
+                case ConditionType.HasShip:
+                    if (!RewardManager.Instance.AnyPlayerHasShip(condition.ship))
+                        return false;
                     break;
             }
         }

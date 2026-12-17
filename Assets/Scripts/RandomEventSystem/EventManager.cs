@@ -40,6 +40,7 @@ public class EventManager : MonoBehaviour
             case OutcomeType.DamagePlayer:
             case OutcomeType.GiveItem:
             case OutcomeType.GiveCharges:
+            case OutcomeType.LoseCharges:
                 return true;
 
             default:
@@ -95,6 +96,12 @@ public class EventManager : MonoBehaviour
 
             case OutcomeType.GiveCharges:
                 RewardManager.Instance.GivePlayerCharges(
+                    player,
+                    outcome.value
+                );
+                break;
+            case OutcomeType.LoseCharges:
+                RewardManager.Instance.RemovePlayerCharges(
                     player,
                     outcome.value
                 );
@@ -155,6 +162,7 @@ public class EventManager : MonoBehaviour
             case OutcomeType.DamagePlayer:
             case OutcomeType.GiveItem:
             case OutcomeType.GiveCharges:
+            case OutcomeType.LoseCharges:
                 Debug.LogWarning(
                     $"Player-targeted outcome {outcome.type} " +
                     "was passed to ApplyOutcome instead of ApplyOutcomeToPlayer."
@@ -186,19 +194,29 @@ public class EventManager : MonoBehaviour
         foreach (var group in option.outcomeGroups)
         {
             if (!Roll(group.groupChance, rng))
+            {
+                Debug.Log("Didn't do group outcome due to random chance ");
+                GridUIManager.Instance.ClearState();
                 continue;
+            }
 
             foreach (var outcome in group.outcomes)
             {
                 if (!Roll(outcome.chance, rng))
+                {
+                    Debug.Log("Didn't do outcome due to random chance ");
+                    GridUIManager.Instance.ClearState();
                     continue;
+                }
 
                 if (RequiresPlayerSelection(outcome))
                 {
+                    Debug.Log("Require Player selection");
                     playerOutcomes.Add(outcome);
                 }
                 else
                 {
+                    Debug.Log("Does not Require Player selection");
                     ApplyOutcome(outcome);
                     GridUIManager.Instance.ClearState();
                 }
@@ -209,6 +227,7 @@ public class EventManager : MonoBehaviour
         // ask for the player only once.
         if (playerOutcomes.Count > 0)
         {
+            Debug.Log("Require Player selection");
             GridUIManager.Instance.OpenPlayerSelection(
                 shipHolder.allPlayers,
                 (player) =>

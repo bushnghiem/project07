@@ -110,6 +110,34 @@ public class RewardManager : MonoBehaviour
         return true;
     }
 
+    public bool AnyPlayerHasItem(Item item)
+    {
+        foreach (var player in shipHolder.allPlayers)
+        {
+            if (player.HasItem(item))
+                return true;
+        }
+
+        return false;
+    }
+
+    public bool AnyPlayerHasShip(ShipTemplate ship)
+    {
+        if (ship == null || shipHolder == null)
+            return false;
+
+        foreach (var player in shipHolder.allPlayers)
+        {
+            if (player == null || player.Template == null)
+                continue;
+
+            if (player.Template.TemplateID == ship.TemplateID)
+                return true;
+        }
+
+        return false;
+    }
+
     public bool RemoveItemFromPlayer(Player player, Item item)
     {
         return player.RemoveItem(item);
@@ -139,6 +167,22 @@ public class RewardManager : MonoBehaviour
     public void GivePlayerCharges(Player player, int amount)
     {
         player.GainCharges(amount);
+    }
+
+    public void RemovePlayerCharges(Player player, int amount)
+    {
+        if (player == null)
+            return;
+
+        player.RemoveCharges(amount);
+    }
+
+    public bool HasPlayerCharges(Player player, int amount)
+    {
+        if (player == null)
+            return false;
+
+        return player.GetCurrentCharges() >= amount;
     }
 
     public bool CanAfford(int amount)

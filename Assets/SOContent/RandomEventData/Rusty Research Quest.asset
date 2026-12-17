@@ -26,7 +26,7 @@ MonoBehaviour:
       description: 
       groupChance: 1
       outcomes:
-      - type: 10
+      - type: 11
         tileModification: 1
         value: 0
         damage:
@@ -47,7 +47,7 @@ MonoBehaviour:
       description: 
       groupChance: 1
       outcomes:
-      - type: 11
+      - type: 12
         tileModification: 0
         value: 0
         damage:

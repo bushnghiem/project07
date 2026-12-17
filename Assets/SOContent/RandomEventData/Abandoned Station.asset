@@ -37,7 +37,7 @@ MonoBehaviour:
         item: {fileID: 0}
         quest: {fileID: 0}
         chance: 1
-      - type: 9
+      - type: 10
         tileModification: 1
         value: 1
         damage:
@@ -71,7 +71,7 @@ MonoBehaviour:
         item: {fileID: 0}
         quest: {fileID: 0}
         chance: 1
-      - type: 9
+      - type: 10
         tileModification: 0
         value: 1
         damage:
@@ -92,7 +92,7 @@ MonoBehaviour:
       description: 
       groupChance: 1
       outcomes:
-      - type: 11
+      - type: 12
         tileModification: 0
         value: 0
         damage:

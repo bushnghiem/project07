@@ -203,4 +203,14 @@ public class Player : UnitBase
         if (runData != null)
             runData.currentCharges = newCharges;
     }
+
+    public int GetCurrentCharges()
+    {
+        return chargeComp.GetCurrentCharges();
+    }
+
+    public void RemoveCharges(int amount)
+    {
+        chargeComp.RemoveCharges(amount);
+    }
 }

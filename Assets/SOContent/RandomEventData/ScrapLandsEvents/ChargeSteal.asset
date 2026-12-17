@@ -1,0 +1,117 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2aa73ef29bb4b54c883ee618ceb14f0, type: 3}
+  m_Name: ChargeSteal
+  m_EditorClassIdentifier: Assembly-CSharp::EventData
+  eventName: Charge Thief
+  eventId: ab38d61b-be2d-409c-87e4-96fa5315fd60
+  description: You realize that a ship has been siphoning your charges
+  options:
+  - optionText: Is Main Character
+    conditions:
+    - type: 3
+      value: 0
+      item: {fileID: 0}
+      ship: {fileID: 11400000, guid: e4e0cb2f9326fe546b832d05b7497d9e, type: 2}
+    outcomeGroups:
+    - groupName: 
+      description: 
+      groupChance: 1
+      outcomes:
+      - type: 0
+        tileModification: 1
+        value: 10
+        damage:
+          amount: 0
+          category: 0
+          element: 0
+          bypassShields: 0
+          bypassResistance: 0
+        encounter: {fileID: 0}
+        item: {fileID: 0}
+        quest: {fileID: 0}
+        chance: 1
+    removeAfterUse: 0
+  - optionText: Rust Them Out
+    conditions:
+    - type: 4
+      value: 0
+      item: {fileID: 11400000, guid: db227cb2c257710489e4b21c0fee725a, type: 2}
+      ship: {fileID: 0}
+    outcomeGroups:
+    - groupName: 
+      description: 
+      groupChance: 1
+      outcomes:
+      - type: 12
+        tileModification: 1
+        value: 10
+        damage:
+          amount: 0
+          category: 0
+          element: 0
+          bypassShields: 0
+          bypassResistance: 0
+        encounter: {fileID: 0}
+        item: {fileID: 0}
+        quest: {fileID: 0}
+        chance: 1
+    removeAfterUse: 0
+  - optionText: Let Them Steal
+    conditions:
+    - type: 5
+      value: 1
+      item: {fileID: 0}
+      ship: {fileID: 0}
+    outcomeGroups:
+    - groupName: 
+      description: 
+      groupChance: 1
+      outcomes:
+      - type: 9
+        tileModification: 1
+        value: 5
+        damage:
+          amount: 0
+          category: 0
+          element: 0
+          bypassShields: 0
+          bypassResistance: 0
+        encounter: {fileID: 0}
+        item: {fileID: 0}
+        quest: {fileID: 0}
+        chance: 1
+    removeAfterUse: 0
+  - optionText: Fight Back
+    conditions: []
+    outcomeGroups:
+    - groupName: 
+      description: 
+      groupChance: 1
+      outcomes:
+      - type: 6
+        tileModification: 1
+        value: 0
+        damage:
+          amount: 25
+          category: 5
+          element: 0
+          bypassShields: 1
+          bypassResistance: 1
+        encounter: {fileID: 0}
+        item: {fileID: 0}
+        quest: {fileID: 0}
+        chance: 1
+    removeAfterUse: 0
+  minFloor: 0
+  maxFloor: 3
+  unique: 0

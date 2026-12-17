@@ -85,4 +85,17 @@ public class ChargeComponent : MonoBehaviour
     {
         SetCurrentCharges(maxCharges);
     }
+
+    public void RemoveCharges(int amount)
+    {
+        if (amount <= 0)
+            return;
+
+        int actualAmount = Mathf.Min(amount, currentCharges);
+
+        SetCurrentCharges(currentCharges - actualAmount);
+
+        if (actualAmount > 0)
+            OnChargesSpent?.Invoke(actualAmount);
+    }
 }

@@ -11,6 +11,7 @@ public enum OutcomeType
     DamagePlayer,
     GiveItem,
     GiveCharges,
+    LoseCharges,
     TakeTime,
     StartQuest,
     Nothing
