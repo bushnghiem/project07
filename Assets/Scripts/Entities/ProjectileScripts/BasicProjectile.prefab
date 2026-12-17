@@ -25,6 +25,7 @@ GameObject:
   - component: {fileID: 8090892509201393239}
   - component: {fileID: 8708162074648796143}
   - component: {fileID: 8901405676273568264}
+  - component: {fileID: -816363583630530697}
   m_Layer: 8
   m_Name: BasicProjectile
   m_TagString: Untagged
@@ -415,6 +416,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MovementTrailController
   trailRoot: {fileID: 6325121989554832423}
+--- !u!114 &-816363583630530697
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5911925321295324075}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e93b75e80fc587c48b7882281214a2a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KeepYAtZero
+  stopThreshold: 0.05
+  correctionDelay: 0.15
 --- !u!1 &7202957593706038872
 GameObject:
   m_ObjectHideFlags: 0

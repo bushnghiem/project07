@@ -60,6 +60,7 @@ GameObject:
   - component: {fileID: 9038486676103597602}
   - component: {fileID: 3719128490492048895}
   - component: {fileID: 3729899591439419351}
+  - component: {fileID: -4639153182072791989}
   m_Layer: 9
   m_Name: Enemy
   m_TagString: Untagged
@@ -426,3 +427,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MovementTrailController
   trailRoot: {fileID: 2621244759591998727}
+--- !u!114 &-4639153182072791989
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8253756129412509392}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e93b75e80fc587c48b7882281214a2a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KeepYAtZero
+  stopThreshold: 0.05
+  correctionDelay: 0.15
