@@ -1,4 +1,5 @@
 using System.Collections;
+using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -11,6 +12,8 @@ public enum TransitionType
 public class SceneTransitionManager : MonoBehaviour
 {
     public static SceneTransitionManager Instance { get; private set; }
+
+    public static event Action OnFadeInComplete;
 
     [Header("References")]
     [SerializeField] private CanvasGroup transitionCanvas;
@@ -47,7 +50,10 @@ public class SceneTransitionManager : MonoBehaviour
         TransitionType transitionType = TransitionType.Fade)
     {
         if (isTransitioning)
+        {
+            Debug.Log("Cant Transition, still transitioning");
             return;
+        }
 
         StartCoroutine(TransitionRoutine(sceneName));
     }
@@ -74,6 +80,8 @@ public class SceneTransitionManager : MonoBehaviour
         yield return Fade(1f, 0f, fadeInDuration);
 
         isTransitioning = false;
+
+        OnFadeInComplete?.Invoke();
     }
 
     private IEnumerator FadeIn()

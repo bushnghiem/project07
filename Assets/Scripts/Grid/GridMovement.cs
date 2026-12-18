@@ -23,6 +23,8 @@ public class GridMovement : MonoBehaviour
         var run = RunManager.Instance.CurrentRun;
         var floor = run.currentFloorData;
 
+        SetInputLocked(true);
+
         // Wait until grid is ready
         yield return new WaitUntil(() => gridManager.IsGridReady);
 
@@ -33,25 +35,17 @@ public class GridMovement : MonoBehaviour
         unitSpawner.SpawnPlayerTeam(run.team, playerFormation);
 
         CorruptionManager.Instance.Init(gridManager);
-
-        TileData tile = gridManager.grid[gridPosition.x, gridPosition.y];
-        HandleTileEvent(tile);
-        /*
-        if (!string.IsNullOrEmpty(floor.contentProfile.floorName))
-            Debug.Log($"Entering: {floor.contentProfile.floorName}");
-        else
-            Debug.Log($"Entering Floor {floor.floorIndex + 1}");
-        */
-        CheckPendingReward();
     }
 
     private void OnEnable()
     {
+        SceneTransitionManager.OnFadeInComplete += HandleFadeInTransition;
         DeathEvent.OnEntityDeath += CleanupDeadUnits;
     }
 
     private void OnDisable()
     {
+        SceneTransitionManager.OnFadeInComplete -= HandleFadeInTransition;
         DeathEvent.OnEntityDeath -= CleanupDeadUnits;
     }
 
@@ -185,6 +179,10 @@ public class GridMovement : MonoBehaviour
     public void HandleEmptyTile()
     {
         Debug.Log("Nothing");
+        if (inputLocked)
+        {
+            SetInputLocked(false);
+        }    
     }
 
     public void HandleCombatTile(TileData tile)
@@ -478,5 +476,17 @@ public class GridMovement : MonoBehaviour
     public void SetInputLocked(bool value)
     {
         inputLocked = value;
+    }
+
+    public void HandleFadeInTransition()
+    {
+        TileData tile = gridManager.grid[gridPosition.x, gridPosition.y];
+        /*
+        if (!string.IsNullOrEmpty(floor.contentProfile.floorName))
+            Debug.Log($"Entering: {floor.contentProfile.floorName}");
+        else
+            Debug.Log($"Entering Floor {floor.floorIndex + 1}");
+        */
+        CheckPendingReward();
     }
 }
