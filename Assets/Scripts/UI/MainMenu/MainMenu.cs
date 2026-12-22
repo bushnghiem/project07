@@ -10,11 +10,26 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private Button continueButton;
     [SerializeField] private ShipSelectionUI shipSelectionUI;
 
+    [SerializeField] private Color TitleScreenColor = Color.white;
+    [SerializeField] private float typingSpeed = 20f;
+    [SerializeField] private float holdTime = 2f;
+
     private void Start()
     {
         continueButton.gameObject.SetActive(SaveExists());
 
         shipSelectionUI.Initialize(this);
+
+        string message =
+            $"PROJECT SLINGSHOT";
+
+        ScreenMessageController.Instance.ShowMessage(
+            message,
+            TitleScreenColor,
+            typingSpeed,
+            holdTime,
+            priority: 10
+        );
     }
 
     public void Continue()
