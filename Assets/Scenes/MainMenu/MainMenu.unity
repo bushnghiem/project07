@@ -549,6 +549,7 @@ MonoBehaviour:
   TitleScreenColor: {r: 0, g: 1, b: 0, a: 1}
   typingSpeed: 20
   holdTime: 100
+  shipPreview: {fileID: 96760642}
 --- !u!4 &295304960
 Transform:
   m_ObjectHideFlags: 0

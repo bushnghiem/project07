@@ -12,6 +12,7 @@ public class MainMenuShipPreview : MonoBehaviour
 
     public void ShowShip(ShipTemplate ship)
     {
+        Debug.Log("Show Ship");
         if (ship == null || ship.VisualData == null)
             return;
 

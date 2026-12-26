@@ -14,6 +14,8 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private float typingSpeed = 20f;
     [SerializeField] private float holdTime = 2f;
 
+    [SerializeField] private MainMenuShipPreview shipPreview;
+
     private void Start()
     {
         continueButton.gameObject.SetActive(SaveExists());
@@ -30,6 +32,11 @@ public class MainMenu : MonoBehaviour
             holdTime,
             priority: 10
         );
+
+        if (shipPreview != null && SaveExists())
+        {
+            shipPreview.ShowShip(shipSelectionUI.GetTemplate(RunManager.Instance.CurrentRun.selectedShipTemplateID));
+        }
     }
 
     public void Continue()

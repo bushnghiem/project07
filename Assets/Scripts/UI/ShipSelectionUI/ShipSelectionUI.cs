@@ -117,4 +117,9 @@ public class ShipSelectionUI : AnimatedUI
     {
         animator.SetTrigger("Close");
     }
+
+    public ShipTemplate GetTemplate(string id)
+    {
+        return shipDatabase.GetTemplate(id);
+    }
 }
