@@ -44,7 +44,7 @@ public class ShipPreviewPanel : MonoBehaviour
 
         moveAPCostText.text = FormatLabeledStat(
             "Action Points",
-            ship.GetBaseStat(ShipStatType.MoveAPCost)
+            ship.GetBaseStat(ShipStatType.ActionPoints)
         );
 
         // Advanced stats.
