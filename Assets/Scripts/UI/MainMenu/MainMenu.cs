@@ -35,7 +35,11 @@ public class MainMenu : MonoBehaviour
 
         if (shipPreview != null && SaveExists())
         {
-            shipPreview.ShowShip(shipSelectionUI.GetTemplate(RunManager.Instance.CurrentRun.selectedShipTemplateID));
+            if (!string.IsNullOrEmpty(RunManager.Instance.CurrentRun.selectedShipTemplateID))
+            {
+                shipPreview.ShowShip(shipSelectionUI.GetTemplate(RunManager.Instance.CurrentRun.selectedShipTemplateID));
+            }
+
         }
     }
 
